@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you reuse these printable trivia team answer sheet templates, host master score grids, or print-CSS specifications, please cite this repository as below."
+title: "Printable Trivia Answer Sheets & Host Master Score Grid Templates (US Letter & ISO A4)"
+version: 1.0.0
+date-released: 2026-12-26
+license: MIT
+repository-code: "https://github.com/buzzerdeck/printable-trivia-answer-sheets"
+url: "https://buzzerdeck.com/printable-trivia-answer-sheet"
+authors:
+  - family-names: "Zhao"
+    given-names: "Richard"
+    affiliation: "BuzzerDeck"
+keywords:
+  - trivia-answer-sheet
+  - printable-trivia
+  - pub-quiz-score-sheet
+  - classroom-trivia
+  - host-score-grid
+  - print-css
+  - letter-a4-printables

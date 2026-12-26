@@ -1,0 +1,97 @@
+{
+  "schemaVersion": "1.0.0",
+  "maintainer": "BuzzerDeck (https://buzzerdeck.com)",
+  "paperStandards": {
+    "letter": {
+      "label": "US Letter",
+      "widthMm": 215.9,
+      "heightMm": 279.4,
+      "widthIn": 8.5,
+      "heightIn": 11.0,
+      "safeMarginMm": 14,
+      "printableWidthMm": 187.9,
+      "printableHeightMm": 251.4
+    },
+    "a4": {
+      "label": "ISO A4",
+      "widthMm": 210.0,
+      "heightMm": 297.0,
+      "widthIn": 8.27,
+      "heightIn": 11.69,
+      "safeMarginMm": 14,
+      "printableWidthMm": 182.0,
+      "printableHeightMm": 269.0
+    }
+  },
+  "inkSavingPalette": {
+    "background": "#FFFFFF",
+    "primaryText": "#0B0D14",
+    "secondaryText": "#334155",
+    "ruleStroke": "#64748B",
+    "boxBorder": "#475569",
+    "solidFillCount": 0,
+    "notes": "Zero background fills or heavy dark headers so school and venue black-and-white laser printers print crisp sheets with minimal toner."
+  },
+  "presets": [
+    {
+      "id": "pub-trivia-4x10-team-sheet",
+      "fileName": "pub-trivia-4x10-team-sheet.html",
+      "title": "Pub Trivia Night (4 Rounds x 10 Questions)",
+      "useCase": "Bar, brewery, restaurant, and fundraiser trivia nights",
+      "sheetMode": "team",
+      "rounds": 4,
+      "questionsPerRound": 10,
+      "teams": 12,
+      "includeFinalWager": true,
+      "includeTiebreaker": true
+    },
+    {
+      "id": "family-game-night-3x8-team-sheet",
+      "fileName": "family-game-night-3x8-team-sheet.html",
+      "title": "Family & Holiday Game Night (3 Rounds x 8 Questions)",
+      "useCase": "Living room, house party, and youth group gatherings",
+      "sheetMode": "team",
+      "rounds": 3,
+      "questionsPerRound": 8,
+      "teams": 8,
+      "includeFinalWager": true,
+      "includeTiebreaker": true
+    },
+    {
+      "id": "classroom-review-5x5-team-sheet",
+      "fileName": "classroom-review-5x5-team-sheet.html",
+      "title": "Classroom Review Grid (5 Rounds x 5 Questions)",
+      "useCase": "K-12 classrooms, ESL warm-ups, and study groups (zero student login)",
+      "sheetMode": "team",
+      "rounds": 5,
+      "questionsPerRound": 5,
+      "teams": 8,
+      "includeFinalWager": false,
+      "includeTiebreaker": true
+    },
+    {
+      "id": "host-master-score-grid-16-teams",
+      "fileName": "host-master-score-grid-16-teams.html",
+      "title": "Host Master Score Grid (Up to 16 Teams)",
+      "useCase": "Single-page running team tally sheet for hosts and scorekeepers",
+      "sheetMode": "host",
+      "rounds": 6,
+      "questionsPerRound": 10,
+      "teams": 16,
+      "includeFinalWager": true,
+      "includeTiebreaker": false
+    },
+    {
+      "id": "complete-trivia-night-packet-both",
+      "fileName": "complete-trivia-night-packet-both.html",
+      "title": "Complete Trivia Night Packet (Team Sheet + Host Score Grid)",
+      "useCase": "Two-page ready-to-print starter kit with clean page break between team and host sheets",
+      "sheetMode": "both",
+      "rounds": 4,
+      "questionsPerRound": 10,
+      "teams": 12,
+      "includeFinalWager": true,
+      "includeTiebreaker": true
+    }
+  ]
+}

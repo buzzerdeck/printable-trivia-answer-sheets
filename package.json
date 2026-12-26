@@ -1,0 +1,32 @@
+{
+  "name": "@buzzerdeck/printable-trivia-answer-sheets",
+  "version": "1.0.0",
+  "description": "MIT-licensed ink-saving HTML/CSS printable trivia team answer sheets, 16-team host master score grids, JSON layout specs, and zero-dependency print-ready generator for US Letter and ISO A4.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/buzzerdeck/printable-trivia-answer-sheets.git"
+  },
+  "homepage": "https://buzzerdeck.com/printable-trivia-answer-sheet",
+  "engines": {
+    "node": ">=18"
+  },
+  "exports": {
+    ".": "./src/sheet-builder.mjs"
+  },
+  "scripts": {
+    "build:sheets": "node scripts/generate-sheets.mjs",
+    "validate": "node scripts/validate-templates.mjs",
+    "test": "node scripts/validate-templates.mjs"
+  },
+  "keywords": [
+    "trivia",
+    "printable",
+    "answer-sheet",
+    "score-grid",
+    "pub-quiz",
+    "classroom-review",
+    "print-css"
+  ]
+}

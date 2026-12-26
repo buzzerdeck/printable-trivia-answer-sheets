@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Printable Trivia Answer Sheet Generator (MIT Open Source) — BuzzerDeck</title>
+  <meta name="description" content="Free, zero-login, MIT open-source printable trivia team answer sheet and 16-team host master score grid generator for US Letter and ISO A4." />
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; color: #0B0D14; background: #F8FAFC; }
+    .controls-wrap { background: #0F172A; color: #F8FAFC; padding: 20px 16px; border-bottom: 1px solid #1E293B; }
+    .controls-inner { max-width: 960px; margin: 0 auto; }
+    .top-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
+    .top-bar h1 { margin: 0; font-size: 20px; }
+    .top-bar p { margin: 4px 0 0; font-size: 13px; color: #CBD5E1; }
+    .top-links { display: flex; flex-wrap: wrap; gap: 10px; font-size: 13px; }
+    .top-links a { color: #FACC15; text-decoration: none; font-weight: 600; }
+    .top-links a:hover { text-decoration: underline; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+    label { display: block; font-size: 12px; font-weight: 600; color: #CBD5E1; margin-bottom: 4px; }
+    input[type="text"], input[type="number"], select {
+      width: 100%; padding: 8px 10px; border-radius: 6px; border: 1px solid #334155;
+      background: #1E293B; color: #FFFFFF; font-size: 14px;
+    }
+    .checks { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 12px; font-size: 13px; }
+    .checks label { display: inline-flex; align-items: center; gap: 6px; margin: 0; cursor: pointer; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    button {
+      padding: 10px 16px; border-radius: 8px; border: 0; font-size: 14px; font-weight: 700; cursor: pointer;
+    }
+    .btn-primary { background: #FACC15; color: #0B0D14; }
+    .btn-secondary { background: #334155; color: #FFFFFF; }
+    .preview-shell { max-width: 880px; margin: 24px auto; padding: 24px; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 10px; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05); }
+    .sheet { max-width: 820px; margin: 0 auto 28px; }
+    .sheet-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; border-bottom: 2px solid #0B0D14; padding-bottom: 10px; margin-bottom: 14px; }
+    .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: #475569; }
+    .sheet h2 { margin: 2px 0 0; font-size: 20px; line-height: 1.2; }
+    .brand { text-align: right; font-size: 12px; line-height: 1.3; }
+    .brand span { display: block; font-size: 10px; color: #334155; }
+    .meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; font-size: 13px; }
+    .meta-field { border-bottom: 1px solid #334155; padding-bottom: 4px; }
+    .rounds-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .round-box, .bonus-box { border: 1px solid #475569; border-radius: 6px; padding: 10px; break-inside: avoid; }
+    .round-head { display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; border-bottom: 1px solid #94A3B8; padding-bottom: 4px; margin-bottom: 8px; }
+    .q-list { list-style: none; margin: 0; padding: 0; }
+    .q-list li { display: flex; align-items: flex-end; gap: 6px; margin-bottom: 7px; font-size: 12px; }
+    .q-num { width: 20px; font-weight: 600; }
+    .q-line { flex: 1; border-bottom: 1px solid #64748B; height: 14px; }
+    .bonus-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+    .bonus-title { font-size: 11px; font-weight: 700; margin-bottom: 6px; }
+    .field-row { display: flex; align-items: flex-end; gap: 6px; font-size: 12px; margin-top: 6px; }
+    .field-line { flex: 1; border-bottom: 1px solid #64748B; height: 14px; }
+    .field-line.short { max-width: 96px; }
+    .score-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .score-table th, .score-table td { border: 1px solid #334155; padding: 7px 6px; text-align: center; }
+    .score-table th.team-col, .score-table td:nth-child(2) { text-align: left; min-width: 140px; }
+    .score-table .num { width: 32px; font-weight: 700; }
+    .sheet-foot { display: flex; justify-content: space-between; gap: 10px; border-top: 1px solid #CBD5E1; padding-top: 8px; margin-top: 14px; font-size: 11px; color: #334155; }
+    .page-break { break-before: page; page-break-before: always; }
+    .footer-note { max-width: 880px; margin: 0 auto 32px; padding: 0 16px; font-size: 13px; color: #475569; text-align: center; }
+    .footer-note a { color: #0F172A; font-weight: 600; }
+    @page { margin: 14mm; }
+    @media print {
+      body { background: #FFFFFF; }
+      .no-print { display: none !important; }
+      .preview-shell { margin: 0; padding: 0; border: 0; box-shadow: none; max-width: none; }
+      .sheet { margin-bottom: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="controls-wrap no-print">
+    <div class="controls-inner">
+      <div class="top-bar">
+        <div>
+          <h1>Printable Trivia Answer Sheet Generator (MIT)</h1>
+          <p>100% client-side, zero login, ink-saving monochrome layouts for US Letter &amp; ISO A4.</p>
+        </div>
+        <div class="top-links">
+          <a href="https://github.com/buzzerdeck/printable-trivia-answer-sheets">GitHub Repo</a>
+          <a href="https://buzzerdeck.com/printable-trivia-answer-sheet">Full BuzzerDeck Tool</a>
+          <a href="https://buzzerdeck.com/online-buzzer">Free Online Buzzer</a>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div>
+          <label for="eventTitle">Event Title</label>
+          <input id="eventTitle" type="text" value="Trivia Night" maxlength="80" />
+        </div>
+        <div>
+          <label for="sheetMode">Sheet Mode</label>
+          <select id="sheetMode">
+            <option value="both" selected>Both (Team Sheet + Host Grid)</option>
+            <option value="team">Team Answer Sheet Only</option>
+            <option value="host">Host Master Score Grid Only</option>
+          </select>
+        </div>
+        <div>
+          <label for="rounds">Rounds (1–8)</label>
+          <input id="rounds" type="number" min="1" max="8" value="4" />
+        </div>
+        <div>
+          <label for="questions">Questions / Round (5–15)</label>
+          <input id="questions" type="number" min="5" max="15" value="10" />
+        </div>
+        <div>
+          <label for="teams">Host Grid Teams (4–16)</label>
+          <input id="teams" type="number" min="4" max="16" value="12" />
+        </div>
+      </div>
+
+      <div class="checks">
+        <label><input id="wager" type="checkbox" checked /> Include Final Bonus Wager</label>
+        <label><input id="tiebreaker" type="checkbox" checked /> Include Tiebreaker Estimate</label>
+      </div>
+
+      <div class="actions">
+        <button class="btn-primary" type="button" onclick="window.print()">Print / Save as PDF</button>
+        <button class="btn-secondary" type="button" id="downloadBtn">Download Standalone HTML</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="preview-shell" id="preview"></main>
+
+  <footer class="footer-note no-print">
+    Open-sourced under the MIT License by <a href="https://buzzerdeck.com">BuzzerDeck</a> —
+    host live 5x5 quiz boards, crowd survey rounds, and 5 free smartphone buzzers with zero login at
+    <a href="https://buzzerdeck.com/printable-trivia-answer-sheet">buzzerdeck.com/printable-trivia-answer-sheet</a>.
+  </footer>
+
+  <script>
+    function escapePrintHtml(raw) {
+      return String(raw || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function getOpts() {
+      return {
+        eventTitle: document.getElementById("eventTitle").value.trim() || "Trivia Night",
+        sheetMode: document.getElementById("sheetMode").value,
+        rounds: Math.max(1, Math.min(8, parseInt(document.getElementById("rounds").value, 10) || 4)),
+        questionsPerRound: Math.max(5, Math.min(15, parseInt(document.getElementById("questions").value, 10) || 10)),
+        teams: Math.max(4, Math.min(16, parseInt(document.getElementById("teams").value, 10) || 12)),
+        includeFinalWager: document.getElementById("wager").checked,
+        includeTiebreaker: document.getElementById("tiebreaker").checked
+      };
+    }
+
+    function renderSheets(opts) {
+      const safeTitle = escapePrintHtml(opts.eventTitle);
+      let html = "";
+      if (opts.sheetMode === "both" || opts.sheetMode === "team") {
+        let roundsHtml = "";
+        for (let r = 1; r <= opts.rounds; r++) {
+          let lines = "";
+          for (let q = 1; q <= opts.questionsPerRound; q++) {
+            lines += '<li><span class="q-num">' + q + '.</span><span class="q-line"></span></li>';
+          }
+          roundsHtml += '<div class="round-box"><div class="round-head"><span>ROUND ' + r + '</span><span>Score: ____ / ' + opts.questionsPerRound + '</span></div><ol class="q-list">' + lines + '</ol></div>';
+        }
+        let bonusHtml = "";
+        if (opts.includeFinalWager || opts.includeTiebreaker) {
+          bonusHtml = '<div class="bonus-grid">' +
+            (opts.includeFinalWager ? '<div class="bonus-box"><div class="bonus-title">FINAL BONUS WAGER</div><div class="field-row"><span>Wager:</span><span class="field-line short"></span></div><div class="field-row"><span>Answer:</span><span class="field-line"></span></div></div>' : '') +
+            (opts.includeTiebreaker ? '<div class="bonus-box"><div class="bonus-title">TIEBREAKER ESTIMATE</div><div class="field-row"><span>Closest Number:</span><span class="field-line"></span></div></div>' : '') +
+            '</div>';
+        }
+        html += '<section class="sheet">' +
+          '<div class="sheet-head"><div><div class="eyebrow">TEAM ANSWER SHEET</div><h2>' + safeTitle + '</h2></div><div class="brand"><strong>BuzzerDeck</strong><span>buzzerdeck.com</span></div></div>' +
+          '<div class="meta-grid"><div class="meta-field"><strong>Team Name:</strong></div><div class="meta-field"><strong>Table / Captain:</strong></div></div>' +
+          '<div class="rounds-grid">' + roundsHtml + '</div>' + bonusHtml +
+          '<div class="sheet-foot"><span>Ink-saving monochrome layout · Letter &amp; A4 ready</span><span>Free printable sheets &amp; live phone buzzers at buzzerdeck.com</span></div>' +
+          '</section>';
+      }
+      if (opts.sheetMode === "both" || opts.sheetMode === "host") {
+        let headers = "";
+        for (let r = 1; r <= opts.rounds; r++) headers += "<th>R" + r + "</th>";
+        let rows = "";
+        for (let t = 1; t <= opts.teams; t++) {
+          let cells = "";
+          for (let r = 1; r <= opts.rounds; r++) cells += "<td></td>";
+          rows += '<tr><td class="num">' + t + '</td><td></td>' + cells + (opts.includeFinalWager ? '<td></td>' : '') + '<td></td></tr>';
+        }
+        html += '<section class="sheet' + (opts.sheetMode === "both" ? ' page-break' : '') + '">' +
+          '<div class="sheet-head"><div><div class="eyebrow">HOST MASTER SCORE GRID</div><h2>' + safeTitle + ' — Running Team Totals</h2></div><div class="brand"><strong>BuzzerDeck</strong><span>buzzerdeck.com</span></div></div>' +
+          '<table class="score-table"><thead><tr><th class="num">#</th><th class="team-col">Team Name</th>' + headers + (opts.includeFinalWager ? '<th>Wager</th>' : '') + '<th>Total</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+          '<div class="sheet-foot"><span>' + opts.teams + ' teams · ' + opts.rounds + ' rounds (' + opts.questionsPerRound + ' Qs/round)</span><span>Host live quiz boards free at buzzerdeck.com</span></div>' +
+          '</section>';
+      }
+      return html;
+    }
+
+    function update() {
+      document.getElementById("preview").innerHTML = renderSheets(getOpts());
+    }
+
+    document.querySelectorAll("input, select").forEach(function (el) {
+      el.addEventListener("input", update);
+      el.addEventListener("change", update);
+    });
+
+    document.getElementById("downloadBtn").addEventListener("click", function () {
+      const opts = getOpts();
+      const bodyHtml = renderSheets(opts);
+      const doc = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' +
+        escapePrintHtml(opts.eventTitle) + ' — Printable Trivia Answer Sheet</title><style>' +
+        '*{box-sizing:border-box}body{margin:0;padding:20px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#0B0D14;background:#fff}' +
+        '.sheet{max-width:820px;margin:0 auto 28px}.sheet-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;border-bottom:2px solid #0B0D14;padding-bottom:10px;margin-bottom:14px}' +
+        '.eyebrow{font-size:11px;font-weight:700;letter-spacing:.08em;color:#475569}h2{margin:2px 0 0;font-size:20px;line-height:1.2}.brand{text-align:right;font-size:12px;line-height:1.3}.brand span{display:block;font-size:10px;color:#334155}' +
+        '.meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;font-size:13px}.meta-field{border-bottom:1px solid #334155;padding-bottom:4px}' +
+        '.rounds-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.round-box,.bonus-box{border:1px solid #475569;border-radius:6px;padding:10px;break-inside:avoid}' +
+        '.round-head{display:flex;justify-content:space-between;font-size:11px;font-weight:700;border-bottom:1px solid #94A3B8;padding-bottom:4px;margin-bottom:8px}' +
+        '.q-list{list-style:none;margin:0;padding:0}.q-list li{display:flex;align-items:flex-end;gap:6px;margin-bottom:7px;font-size:12px}.q-num{width:20px;font-weight:600}.q-line{flex:1;border-bottom:1px solid #64748B;height:14px}' +
+        '.bonus-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.bonus-title{font-size:11px;font-weight:700;margin-bottom:6px}' +
+        '.field-row{display:flex;align-items:flex-end;gap:6px;font-size:12px;margin-top:6px}.field-line{flex:1;border-bottom:1px solid #64748B;height:14px}.field-line.short{max-width:96px}' +
+        '.score-table{width:100%;border-collapse:collapse;font-size:12px}.score-table th,.score-table td{border:1px solid #334155;padding:7px 6px;text-align:center}.score-table th.team-col,.score-table td:nth-child(2){text-align:left;min-width:140px}.score-table .num{width:32px;font-weight:700}' +
+        '.sheet-foot{display:flex;justify-content:space-between;gap:10px;border-top:1px solid #CBD5E1;padding-top:8px;margin-top:14px;font-size:11px;color:#334155}.page-break{break-before:page;page-break-before:always}' +
+        '@page{margin:14mm}@media print{body{padding:0}.sheet{margin-bottom:0}}</style></head><body>' + bodyHtml + '</body></html>';
+      const blob = new Blob([doc], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "trivia-answer-sheet.html";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    update();
+  </script>
+</body>
+</html>
